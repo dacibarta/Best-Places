@@ -1,0 +1,13 @@
+RewriteEngine on
+
+# Ha nem egy létező fájl vagy könyvtár, akkor irányítsd át a kérést index.php-re
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Minden más kérést irányítsunk át az index.php?page= paraméterekkel
+RewriteRule ^(.*)$ index.php?page=$1 [L,QSA]
+
+# Egyéb szabályok (login, home, register)
+RewriteRule ^login$ index.php?page=login [QSA,L]
+RewriteRule ^home$ index.php?page=home [QSA,L]
+RewriteRule ^register$ index.php?page=register [QSA,L]
